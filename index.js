@@ -9,6 +9,7 @@ botaoAdicionar.addEventListener("click", (evento) => {
         return;
     }
 
+    
     const itemDaLista = document.createElement("li");
     const containerItemDaLista = document.createElement("div");
     containerItemDaLista.classList.add("lista-item-container");
@@ -18,25 +19,38 @@ botaoAdicionar.addEventListener("click", (evento) => {
     const nomeItem = document.createElement("p");
     nomeItem.innerText = inputItem.value;
 
+    inputCheckbox.addEventListener("click", function(){
+        if (inputCheckbox.checked) {
+            nomeItem.style.textDecoration = "line-through";
+            nomeItem.style.color = "gray";
+        } else {
+            nomeItem.style.textDecoration = "none";
+            nomeItem.style.color = "black";
+        }
+    })
+
     containerItemDaLista.appendChild(inputCheckbox);
     containerItemDaLista.appendChild(nomeItem);
 
     itemDaLista.appendChild(containerItemDaLista);
-    listaDeCompras.appendChild(itemDaLista);
 
     const diaDaSemana = new Date().toLocaleDateString('pt-BR', { 
         weekday: "long"
-    });
-    
+    });    
     const data = new Date().toLocaleDateString('pt-BR');
-
     const hora = new Date().toLocaleTimeString('pt-BR', {
         hour: "numeric",
         minute: "numeric"
     });
+    const dataCompleta = `${diaDaSemana} (${data}) às ${hora}`
+    const itemData = document.createElement("p");
+    itemData.innerText = dataCompleta;
+    itemData.classList.add("texto-data");
 
-    const dataCompleta = `${diaDaSemana} (${data}) às ${hora}`;
-    console.log(dataCompleta);
-    
-});
+    itemDaLista.appendChild(itemData); 
+
+    listaDeCompras.appendChild(itemDaLista);
+
+   
+})
 
